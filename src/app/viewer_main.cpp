@@ -199,7 +199,8 @@ bool reloadFont() {
                                 gGlyphs.data(), (int)gGlyphs.size());
     if (f.texture.id == 0) return false;
     f.baseSize = base;  // 文字の見た目の大きさを Arial Unicode と同じにする
-    SetTextureFilter(f.texture, TEXTURE_FILTER_BILINEAR);
+    GenTextureMipmaps(&f.texture);  // 小さく縮めて描いても、細い線が消えないように
+    SetTextureFilter(f.texture, TEXTURE_FILTER_TRILINEAR);
     if (gJapanese) UnloadFont(gFont);
     gFont = f;
     return true;
@@ -1294,7 +1295,7 @@ void drawVersions(Ui& ui, int& sliding) {
         }
         y += rowH + gap;
     }
-    text(L("設定ファイル: 頭脳とロボットの形をまとめて決める（書き方は docs/team-file.md）/ 右クリック: 使うのをやめる / 書き出す: 別のファイルに保存",
+    text(L("設定ファイル: 頭脳と形をまとめて決める（書き方は docs/team-file.md）/ 右クリック: 使うのをやめる / 書き出す: 別のファイルに保存",
            "Team file: brains and robot shapes (see docs/team-file.md) / Right-click: stop using / Export: save as a new file"),
          x + labelW, y - 2, 13, GRAY);
     y += 22;
