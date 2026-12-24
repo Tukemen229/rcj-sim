@@ -137,6 +137,12 @@ Windows では `./build/rcj_sim` を `.\build\Release\rcj_sim.exe` のように�
 画面の日本語を増やしたとき（`viewer_main.cpp` の `L("...")`）は、ビルド前に
 `python3 tools/update_ui_chars.py` を実行する。
 
+## ライセンス
+- シミュレーター本体: MIT ライセンス（[LICENSE](LICENSE)）。著作権表示とライセンスの文を残せば、使う・直す・配るのは自由。無保証。
+- 配る版に入っている AIR（対戦用。`opponents/air/`）: MIT ライセンス（`opponents/air/LICENSE`。著作権は AIR）。
+  組み込んである部品の表示は `opponents/air/THIRD_PARTY_LICENSES.txt` にある。
+- 画面の描画に使う [raylib](https://github.com/raysan5/raylib) は、ビルドのときに自動でダウンロードする（raylib のライセンスに従う）。
+
 ## フォルダ構成
 - `src/sim/` … 物理・センサー（`controller.h` が頭脳との境目、`params.h` が調整する数値）
 - `src/controllers/` … お手本の頭脳（アタッカー・ディフェンス）と、実機プログラム・差し込んだ頭脳を読み込む部分
