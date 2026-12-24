@@ -1,0 +1,16 @@
+# AIR（対戦用）の形と速さ。AIR を選ぶと、この値で動く（書き方は docs/team-file.md）
+name = AIR
+brain = air
+diameter_cm = 22
+wheels_deg = 45 135 225 315
+line_sensors = 32
+brake_mps2 = 6
+cam_delay_ms = 30
+[attacker]
+max_speed_mps = 2.0
+accel_mps2 = 4.5
+brake_mps2 = 8
+[defender]
+pocket_width_cm = 4
+pocket_depth_cm = 1.5
+max_speed_mps = 1.15

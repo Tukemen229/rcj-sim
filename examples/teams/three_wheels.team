@@ -1,0 +1,10 @@
+# 3 輪のロボットのお手本（正面に 2 輪、後ろに 1 輪）。書き方は docs/team-file.md
+name = Three Wheels
+
+brain = ../brain
+diameter_cm = 18
+mass_kg = 1.1
+wheels_deg = 60 180 300
+wheel_dist_cm = 7
+line_sensors = 16
+line_ring_cm = 7

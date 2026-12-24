@@ -1,0 +1,8 @@
+build/
+local.cmake
+local.ini
+reference/
+assets/
+__pycache__/
+.venv/
+.DS_Store

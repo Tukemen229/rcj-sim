@@ -1,0 +1,47 @@
+# GitHub に送るたびに、Windows・Mac・Linux の PC でビルドとテストをする（GitHub の Actions の画面で結果が見られる）
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false  # 1 つの OS で失敗しても、ほかの OS は最後まで確かめる
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux で画面を作るのに要る部品を入れる
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+
+      - name: 設定
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: ビルド
+        run: cmake --build build --config Release --parallel
+
+      - name: テスト
+        run: ctest --test-dir build -C Release --output-on-failure
+        env:
+          RCJ_TEST_TRACE: "1"  # 途中で落ちたとき、どこまで進んだか分かるように
+
+      # 日本語と空白の入ったフォルダに置いても、ビルドとテストが通るか（画面は除く）
+      - name: 日本語のフォルダでのテスト
+        shell: bash
+        run: |
+          mkdir -p "../日本語 フォルダ"
+          git clone -q . "../日本語 フォルダ/rcj-sim"
+          cd "../日本語 フォルダ/rcj-sim"
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRCJ_BUILD_VIEWER=OFF
+          cmake --build build --config Release --parallel
+          ctest --test-dir build -C Release --output-on-failure
+        env:
+          RCJ_TEST_TRACE: "1"

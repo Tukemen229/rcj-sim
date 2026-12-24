@@ -1,0 +1,6 @@
+# Python で書いた頭脳を載せるお手本。書き方は docs/team-file.md
+name = Python Example
+
+brain = ../brain_python/brain.py
+# 「run:」のあとにコマンドを書くと、どんなプログラムでも頭脳として起動できる（このファイルのフォルダで動かす）
+#   brain = run: python3 -u ../brain_python/brain.py

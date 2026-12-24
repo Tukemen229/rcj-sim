@@ -1,0 +1,8 @@
+{
+  "files.encoding": "utf8",
+  "editor.tabSize": 4,
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "files.exclude": { "**/build": true },
+  "search.exclude": { "reference/**": false }
+}

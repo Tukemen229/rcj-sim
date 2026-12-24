@@ -1,0 +1,22 @@
+# チームの設定ファイルのお手本。書き方は docs/team-file.md
+# 「#」から行の終わりまではメモ（シミュレーターは読まない）。書かなかった項目は既定の値になる
+
+name = Example
+
+# ここ（[attacker] より前）に書いたものは、アタッカーとディフェンスの両方に効く
+brain = ../brain          # 頭脳: sample（お手本）/ 頭脳のフォルダかファイル（このファイルからの場所）
+diameter_cm = 22          # 直径（ルールの上限は 22）
+mass_kg = 1.4
+wheels_deg = 45 135 225 315   # 車輪の位置の角度（正面 0・時計回り）。motor[0] から順に
+wheel_dist_cm = 9         # 中心から車輪まで
+line_sensors = 32         # リング状ラインセンサーの個数
+line_ring_cm = 8.5        # リングの半径
+
+[attacker]
+max_speed_mps = 1.9       # モーター値 255 のときの車輪の速さ
+accel_mps2 = 4
+kick_speed_mps = 1.6
+
+[defender]
+max_speed_mps = 1.9
+accel_mps2 = 4
